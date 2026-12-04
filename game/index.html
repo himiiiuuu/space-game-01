@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>HELIO DRIFT — Salvage run in the Kestrel system</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+
+<header id="hud-top">
+  <div class="hud-brand">HELIO DRIFT</div>
+  <div class="hud-stat"><span class="hud-label">FUEL</span>
+    <span class="bar"><span id="fuel-fill" class="bar-fill fuel"></span></span>
+    <span id="fuel-text" class="hud-value">100 / 100</span>
+  </div>
+  <div class="hud-stat"><span class="hud-label">CREDITS</span><span id="credits" class="hud-value gold">0 cr</span></div>
+  <div class="hud-stat"><span class="hud-label">HULL</span>
+    <span class="bar"><span id="hull-fill" class="bar-fill hull"></span></span>
+    <span id="hull-text" class="hud-value">100%</span>
+  </div>
+  <div class="hud-stat"><span class="hud-label">TIME</span><span id="time" class="hud-value">5:00</span></div>
+  <div class="hud-stat"><span class="hud-label">FOUND</span><span id="discoveries" class="hud-value">0 / 10</span></div>
+  <div class="hud-stat"><span id="warp-state" class="hud-value dim">warp locked</span></div>
+  <button id="btn-mute" type="button">SOUND ON</button>
+</header>
+
+<aside id="log-panel">
+  <div class="log-title">MISSION LOG</div>
+  <ul id="log-list"></ul>
+</aside>
+
+<footer id="hud-bottom"><span id="objective">Press Enter or click to launch</span></footer>
+
+<div id="overlay-title" class="overlay">
+  <div class="panel">
+    <h1>HELIO DRIFT</h1>
+    <p class="tagline">Salvage run in the Kestrel system</p>
+    <p class="brief">Five minutes. One tug. Six worlds, a fuel depot, a derelict and
+      three signals nobody charted. Survey what you find, dock to mine it,
+      and spend your credits on fuel — the far worlds pay best, and the
+      belt bites.</p>
+    <p class="controls">W A S D / arrows — fly &nbsp;·&nbsp; E — scan &nbsp;·&nbsp;
+      click a world — set nav &nbsp;·&nbsp; F — autopilot &nbsp;·&nbsp; Q — warp (after the beacon)
+      &nbsp;·&nbsp; P — pause</p>
+    <button id="btn-launch" type="button">LAUNCH</button>
+  </div>
+</div>
+
+<div id="overlay-complete" class="overlay hidden">
+  <div class="panel">
+    <h1>MISSION COMPLETE</h1>
+    <p id="final-reason" class="brief"></p>
+    <dl class="final-stats">
+      <div><dt>Salvage</dt><dd id="final-credits">0 cr</dd></div>
+      <div><dt>Discoveries</dt><dd id="final-discoveries">0 / 10</dd></div>
+      <div><dt>Rank</dt><dd id="final-rank">Rookie Drifter</dd></div>
+    </dl>
+    <button id="btn-again" type="button">FLY AGAIN (R)</button>
+  </div>
+</div>
+
+<div id="overlay-failed" class="overlay hidden">
+  <div class="panel">
+    <h1>SHIP LOST</h1>
+    <p class="brief">Hull breached in the belt. The Kestrel keeps your salvage.</p>
+    <button id="btn-again-2" type="button">FLY AGAIN (R)</button>
+  </div>
+</div>
+
+<div id="overlay-paused" class="overlay hidden">
+  <div class="panel">
+    <h1>PAUSED</h1>
+    <p class="brief">Press P to resume.</p>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

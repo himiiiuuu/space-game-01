@@ -1,0 +1,87 @@
+/* HELIO DRIFT interface: one job, the HUD chrome around the canvas. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #04081a; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #d7f6ff; }
+
+#game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+
+#hud-top {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 16px;
+  background: linear-gradient(rgba(4, 8, 26, 0.92), rgba(4, 8, 26, 0.55) 80%, transparent);
+  font-size: 13px; letter-spacing: 0.04em;
+  pointer-events: none; z-index: 5;
+}
+#hud-top button { pointer-events: auto; }
+.hud-brand { font-weight: 800; letter-spacing: 0.22em; color: #5eeaff; font-size: 15px; }
+.hud-stat { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.hud-label { color: #7fa8c0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; }
+.hud-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hud-value.gold { color: #ffb454; }
+.hud-value.dim { color: #7fa8c0; }
+.hud-value.ready { color: #c9a7ff; }
+.bar {
+  display: inline-block; width: 110px; height: 9px;
+  background: rgba(255, 255, 255, 0.12); border-radius: 5px; overflow: hidden;
+}
+.bar-fill { display: block; height: 100%; border-radius: 5px; transition: width 0.15s linear; }
+.bar-fill.fuel { background: #5eeaff; width: 100%; }
+.bar-fill.hull { background: #7dffa8; width: 100%; }
+.bar-fill.low { background: #ff6b6b; }
+#time.low { color: #ff6b6b; }
+#btn-mute {
+  margin-left: auto; background: rgba(6, 14, 34, 0.82); color: #d7f6ff;
+  border: 1px solid rgba(94, 234, 255, 0.35); border-radius: 6px;
+  padding: 5px 10px; font: inherit; font-size: 11px; letter-spacing: 0.12em; cursor: pointer;
+}
+#btn-mute:hover { border-color: #5eeaff; }
+
+#log-panel {
+  position: fixed; left: 16px; top: 64px; width: 340px; max-height: 46vh;
+  background: rgba(6, 14, 34, 0.82); border: 1px solid rgba(94, 234, 255, 0.35);
+  border-radius: 10px; padding: 10px 12px; overflow: hidden; z-index: 5;
+}
+.log-title { font-size: 11px; font-weight: 800; letter-spacing: 0.2em; color: #5eeaff; margin-bottom: 6px; }
+#log-list { list-style: none; font-size: 12.5px; line-height: 1.45; }
+#log-list li { padding: 3px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+#log-list li:first-child { border-top: none; }
+.log-clock { color: #7fa8c0; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.log-find { color: #ffe1b0; }
+.log-warn { color: #ffb0b0; }
+
+#hud-bottom {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: rgba(6, 14, 34, 0.82); border: 1px solid rgba(94, 234, 255, 0.35);
+  border-radius: 999px; padding: 8px 18px; font-size: 13px; white-space: nowrap; z-index: 5;
+}
+
+.overlay {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(2, 5, 16, 0.55); z-index: 10;
+}
+.overlay.hidden { display: none; }
+.panel {
+  max-width: 560px; margin: 0 20px; text-align: center;
+  background: rgba(6, 14, 34, 0.94); border: 1px solid rgba(94, 234, 255, 0.4);
+  border-radius: 16px; padding: 34px 40px;
+  box-shadow: 0 0 60px rgba(94, 234, 255, 0.15);
+}
+.panel h1 {
+  font-size: 44px; letter-spacing: 0.18em; color: #5eeaff;
+  text-shadow: 0 0 24px rgba(94, 234, 255, 0.55);
+}
+.panel .tagline { color: #ffb454; letter-spacing: 0.14em; font-weight: 700; margin: 8px 0 16px; }
+.panel .brief { color: #c8e4f2; line-height: 1.55; font-size: 15px; }
+.panel .controls { margin-top: 16px; color: #7fa8c0; font-size: 12.5px; line-height: 1.6; }
+.panel button {
+  margin-top: 22px; background: #ffb454; color: #241300; border: none;
+  border-radius: 10px; padding: 13px 34px; font: inherit; font-size: 15px;
+  font-weight: 800; letter-spacing: 0.14em; cursor: pointer;
+}
+.panel button:hover { background: #ffc978; }
+.final-stats {
+  display: flex; justify-content: center; gap: 34px; margin-top: 20px;
+}
+.final-stats dt { font-size: 11px; letter-spacing: 0.18em; color: #7fa8c0; }
+.final-stats dd { font-size: 26px; font-weight: 800; color: #ffb454; margin-top: 4px; }
